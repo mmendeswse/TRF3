@@ -12,6 +12,9 @@ Estimativa mensal de **Técnico** e **Analista Judiciário** do TRF3: bruto, des
 - **Adicionais:** AQ por pós-graduação, segunda graduação, certificações e treinamentos, e FC ou CJ.
 - **Descontos:** previdência (PSS e Funpresp-Jud) e imposto de renda com dependentes, pelas tabelas de 2026.
 - **Auxílios:** alimentação, pré-escolar, transporte e saúde, mais o desconto do plano de saúde.
+- **Tabela de progressão:** os 13 padrões (A1 a C13) de Técnico e Analista lado a lado, com o ganho em reais e em % de um padrão para o seguinte e o acumulado desde o A1. Mostra o vencimento básico, o vencimento mais a GAJ ou o líquido estimado com as opções preenchidas.
+
+![Tabela de progressão](imagens/02-progressao.png)
 
 Exemplo, Técnico no A1: bruto de R$ 9.776,71 e líquido estimado de R$ 9.140,99, com auxílio-alimentação.
 

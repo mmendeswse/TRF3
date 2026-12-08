@@ -63,6 +63,21 @@ button.p{background:var(--acc);border-color:var(--acc);color:#fff}
 .notes{font-size:14px;color:var(--mut)}
 .notes li{margin-bottom:6px}
 .notes a{color:var(--acc)}
+.prog-top{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.prog-top h2{margin:0}
+.prog-top select{width:auto;min-width:260px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ptbl{width:100%;border-collapse:collapse;font-size:14px;min-width:900px}
+.ptbl th,.ptbl td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.ptbl th{font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.ptbl thead tr:first-child th{font-size:13px;color:var(--ink);border-bottom:2px solid var(--ink);text-align:center}
+.ptbl th:first-child,.ptbl td:first-child{text-align:left}
+.ptbl td.sep,.ptbl th.sep{border-left:1px solid var(--line)}
+.ptbl td.up{color:var(--ok);font-weight:600}
+.ptbl td.cum{color:var(--mut)}
+.ptbl tr.cls td{border-top:2px solid var(--mut)}
+.ptbl tr.cur td{background:var(--accsoft);font-weight:700}
+.ptbl tfoot td{font-weight:700;border-bottom:none;border-top:2px solid var(--ink)}
 .hide{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -145,6 +160,13 @@ button.p{background:var(--acc);border-color:var(--acc);color:#fff}
 </aside>
 </div>
 
+<section class="card" style="margin-top:24px" aria-labelledby="h-prog">
+<div class="prog-top"><div><h2 id="h-prog">Tabela de progressão: Técnico e Analista</h2><div class="hint">Evolução de um padrão para o seguinte (A1 a C13). A linha destacada é o padrão escolhido acima.</div></div>
+<div><label for="pmode">Valor exibido</label><select id="pmode"><option value="base">Vencimento + GAJ (sem adicionais)</option><option value="vb">Só vencimento básico</option><option value="liq">Líquido estimado com as suas opções</option></select></div></div>
+<div class="scroll"><table class="ptbl" id="tProg"></table></div>
+<div class="hint" id="progHint"></div>
+</section>
+
 <section class="card notes" style="margin-top:24px">
 <h2>Como o cálculo é feito</h2>
 <ul>
@@ -193,10 +215,30 @@ var KEY='trf3-calc-v1';
 function build(){var p=$('padrao'),i,h='';for(i=0;i<13;i++)h+='<option value="'+i+'">Classe '+cls(i).charAt(0)+', padrão '+(i+1)+' ('+cls(i)+')</option>';p.innerHTML=h;
 var f='<option value="0">Nenhuma</option><optgroup label="Funções de confiança (FC)">',n;for(n=1;n<=6;n++)f+='<option value="F-'+n+'">FC-0'+n+' ('+money(FC[n])+')</option>';f+='</optgroup><optgroup label="Cargos em comissão (CJ)">';for(n=1;n<=4;n++)f+='<option value="C-'+n+'">CJ-0'+n+' (integral '+money(CJ[n])+')</option>';f+='</optgroup>';$('fc').innerHTML=f;}
 function read(){return {cargo:document.querySelector('input[name=cargo]:checked').value,padrao:parseInt($('padrao').value,10),pos:parseFloat($('pos').value),esp:parseInt($('esp').value,10),grad2:parseInt($('grad2').value,10),cert:parseInt($('cert').value,10),trein:parseInt($('trein').value,10),fc:$('fc').value,cjmode:$('cjmode').value,fcgaj:$('fcgaj').checked,reg:$('reg').value,fp:parseFloat($('fp').value),dep:Math.max(0,parseInt($('dep').value,10)||0),fcbase:$('fcbase').checked,alim:$('alim').checked,pre:Math.max(0,parseInt($('pre').value,10)||0),transp:parseM($('transp').value),saude:parseM($('saude').value),plano:parseM($('plano').value)};}
-var IDS=['padrao','pos','esp','grad2','cert','trein','fc','cjmode','reg','fp','dep','transp','saude','plano','pre'];
+var IDS=['pmode','padrao','pos','esp','grad2','cert','trein','fc','cjmode','reg','fp','dep','transp','saude','plano','pre'];
 function save(){try{var o={cargo:read().cargo,fcgaj:$('fcgaj').checked,fcbase:$('fcbase').checked,alim:$('alim').checked};IDS.forEach(function(k){o[k]=$(k).value;});localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
 function load(){try{var o=JSON.parse(localStorage.getItem(KEY)||'null');if(!o)return;IDS.forEach(function(k){if(o[k]!==undefined)$(k).value=o[k];});$('fcgaj').checked=o.fcgaj!==false;$('fcbase').checked=!!o.fcbase;$('alim').checked=o.alim!==false;if(o.cargo==='ana')$('c-ana').checked=true;}catch(e){}}
 function row(a,b,c){return '<tr'+(c?' class="'+c+'"':'')+'><td>'+a+'</td><td>'+b+'</td></tr>';}
+function pct(x){return (x*100).toFixed(1).replace('.',',')+'%';}
+function renderProg(s){
+var m=$('pmode').value,i,h,cur=s.padrao,data={tec:[],ana:[]};
+['tec','ana'].forEach(function(c){for(i=0;i<13;i++){var tab=c==='ana'?ANA:TEC,v;if(m==='vb')v=tab[i];else if(m==='base')v=tab[i]*2.4;else{var o=Object.assign({},s);o.cargo=c;o.padrao=i;v=calc(o).liq;}data[c].push(v);}});
+h='<thead><tr><th></th><th colspan="4" class="sep">Técnico Judiciário</th><th colspan="4" class="sep">Analista Judiciário</th><th class="sep"></th></tr><tr><th>Padrão</th>';
+['tec','ana'].forEach(function(){h+='<th class="sep">Valor</th><th>Δ padrão anterior</th><th>%</th><th>Δ desde A1</th>';});
+h+='<th class="sep" title="Quantas vezes o valor do Analista equivale ao do Técnico">An. ÷ Téc.</th></tr></thead><tbody>';
+for(i=0;i<13;i++){var c=[];if(i===cur)c.push('cur');if(i===5||i===10)c.push('cls');
+h+='<tr'+(c.length?' class="'+c.join(' ')+'"':'')+'><td>'+cls(i)+'</td>';
+['tec','ana'].forEach(function(k){var v=data[k][i],p=i?data[k][i-1]:0;
+h+='<td class="sep">'+money(v)+'</td>';
+h+=i?'<td class="up">+'+money(v-p)+'</td><td class="up">+'+pct(v/p-1)+'</td>':'<td>—</td><td>—</td>';
+h+='<td class="cum">'+(i?'+'+pct(v/data[k][0]-1):'—')+'</td>';});
+h+='<td class="sep">'+(data.ana[i]/data.tec[i]).toFixed(2).replace('.',',')+'×</td></tr>';}
+h+='</tbody><tfoot><tr><td>A1 → C13</td>';
+['tec','ana'].forEach(function(k){var a=data[k][0],z=data[k][12];h+='<td class="sep">'+money(z)+'</td><td>+'+money(z-a)+'</td><td></td><td>+'+pct(z/a-1)+'</td>';});
+h+='<td class="sep"></td></tr></tfoot>';
+$('tProg').innerHTML=h;
+$('progHint').textContent=m==='liq'?'Líquido calculado com o AQ, a FC/CJ, a previdência, os dependentes e os auxílios preenchidos acima, mudando só o cargo e o padrão.':m==='vb'?'Vencimento básico do Anexo I da Lei 15.293/2025. As linhas com borda mais forte marcam a mudança de classe (A5 → B6 e B10 → C11).':'Vencimento básico mais GAJ de 140%, sem AQ, FC/CJ nem auxílios. As linhas com borda mais forte marcam a mudança de classe (A5 → B6 e B10 → C11).';
+}
 function render(){
 var s=read(),r=calc(s),t=s.cargo==='ana'?'Analista':'Técnico';
 $('padHint').textContent='Vencimento básico: '+money((s.cargo==='ana'?ANA:TEC)[s.padrao])+' ('+t+', '+cls(s.padrao)+')';
@@ -217,6 +259,7 @@ $('tDesc').innerHTML=d+row('Total de descontos',money(r.desc),'tot');
 var o=Object.assign({},s),x,y;o.cargo='tec';x=calc(o);o.cargo='ana';y=calc(o);
 $('cmp').innerHTML='<div>Técnico<b>'+money(x.liq)+'</b></div><div>Analista<b>'+money(y.liq)+'</b></div>';
 window.__sum='Remuneração TRF3 ('+t+', '+cls(s.padrao)+')\nBruto: '+money(r.bruto)+'\nDescontos: '+money(r.desc)+' (PSS '+money(r.pss)+', IR '+money(r.ir)+')\nAuxílios: '+money(r.auxT)+'\nLíquido estimado: '+money(r.liq);
+renderProg(s);
 save();
 }
 build();load();
