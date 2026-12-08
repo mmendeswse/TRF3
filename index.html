@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de remuneração do TRF3: Técnico e Analista Judiciário</title>
+<meta name="claude:search" content="Calculadora de remuneração para Técnico Judiciário e Analista Judiciário do TRF3, no estilo das calculadoras de salário de tribunais. Escolha cargo, padrão, adicional de qualificação, FC ou CJ, previdência, dependentes e auxílios para ver o valor bruto, os descontos de PSS e imposto de renda e o valor líquido estimado. Tabela de julho de 2026.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F3EE;--card:#fff;--ink:#0F1B2D;--mut:#475569;--line:#D5DBE4;--acc:#1E4FB8;--accsoft:#E4EBFA;--org:#9A4A00;--orgfill:#E8920C;--field:#FBFAF7;--ok:#0F5132}
+@media (prefers-color-scheme:dark){:root{--bg:#0E1624;--card:#172236;--ink:#E8EDF5;--mut:#A9B8CC;--line:#2C3B55;--acc:#8FB0FF;--accsoft:#22324F;--org:#F2A93B;--orgfill:#E8920C;--field:#111B2D;--ok:#8FD6B0}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;line-height:1.45}
+.wrap{max-width:1180px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.1;margin:6px 0 10px;letter-spacing:-.02em;font-weight:800}
+h2{font-size:17px;margin:0 0 14px;font-weight:700}
+.kick{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.lead{color:var(--mut);max-width:760px;margin:0 0 24px;font-size:16px}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border-radius:18px;padding:22px;margin-bottom:16px;border:1px solid var(--line)}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:560px){.row{grid-template-columns:minmax(0,1fr)}}
+label,.lab{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:6px}
+select,input[type=text],input[type=number]{width:100%;min-height:44px;padding:9px 12px;font:inherit;font-size:15px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px}
+select:focus,input:focus,button:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:4px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{margin:0;text-align:center;padding:11px 8px;border-radius:9px;font-size:15px;font-weight:700;color:var(--mut);cursor:pointer}
+.seg input:checked+label{background:var(--acc);color:#fff}
+@media (prefers-color-scheme:dark){.seg input:checked+label{color:#0E1624}}
+.seg input:focus-visible+label{outline:3px solid var(--acc);outline-offset:2px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink);font-weight:500;margin:0;min-height:44px;padding-top:10px}
+.chk input{width:20px;height:20px;margin-top:1px;flex:none}
+.hint{font-size:12.5px;color:var(--mut);margin-top:6px}
+.res{position:sticky;top:16px}
+@media (max-width:900px){.res{position:static}}
+.net{background:var(--ink);color:var(--bg);border-radius:18px;padding:24px;margin-bottom:16px}
+.net .kick{color:inherit;opacity:.8}
+.net .big{font-size:clamp(38px,6vw,54px);font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:4px 0 10px}
+.net .sm{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;opacity:.92}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl td{padding:8px 0;border-bottom:1px solid var(--line)}
+.tbl td:last-child{text-align:right;font-weight:600;white-space:nowrap}
+.tbl tr.tot td{font-weight:800;border-bottom:2px solid var(--ink)}
+.tbl tr.neg td:last-child{color:var(--org)}
+.bar{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:6px 0 8px;background:var(--line)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--mut)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+button{min-height:44px;padding:0 18px;font:inherit;font-weight:700;font-size:14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.p{background:var(--acc);border-color:var(--acc);color:#fff}
+@media (prefers-color-scheme:dark){button.p{color:#0E1624}}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cmp div{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:12px}
+.cmp b{display:block;font-size:20px}
+.warn{background:#FFF3D6;color:#5A3B00;border-radius:10px;padding:10px 12px;font-size:13.5px;margin-top:10px}
+@media (prefers-color-scheme:dark){.warn{background:#3A2E12;color:#FFE2A6}}
+.notes{font-size:14px;color:var(--mut)}
+.notes li{margin-bottom:6px}
+.notes a{color:var(--acc)}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="kick">Tribunal Regional Federal da 3ª Região</div>
+<h1>Calculadora de remuneração: Técnico e Analista Judiciário</h1>
+<p class="lead">Estimativa mensal com a tabela da Lei 15.293/2025, em vigor desde 1º/7/2026. Informe cargo, padrão, adicionais e situação pessoal para ver o bruto, os descontos e o líquido.</p>
+
+<div class="grid">
+<div>
+<section class="card" aria-labelledby="h-cargo">
+<h2 id="h-cargo">Cargo e padrão</h2>
+<div class="lab" id="lab-cargo">Cargo</div>
+<div class="seg" role="radiogroup" aria-labelledby="lab-cargo">
+<input type="radio" name="cargo" id="c-tec" value="tec" checked><label for="c-tec">Técnico Judiciário</label>
+<input type="radio" name="cargo" id="c-ana" value="ana"><label for="c-ana">Analista Judiciário</label>
+</div>
+<div style="margin-top:14px"><label for="padrao">Classe e padrão (progressão)</label><select id="padrao"></select>
+<div class="hint" id="padHint"></div></div>
+</section>
+
+<section class="card" aria-labelledby="h-aq">
+<h2 id="h-aq">Formação e adicional de qualificação (AQ)</h2>
+<div class="row">
+<div><label for="pos">Maior título de pós-graduação stricto sensu</label><select id="pos"><option value="0">Nenhum</option><option value="3.5">Mestrado (3,5 VR)</option><option value="5">Doutorado (5 VR)</option></select></div>
+<div><label for="esp">Especializações (pós lato sensu, 360 h ou mais)</label><select id="esp"><option>0</option><option>1</option><option>2</option></select></div>
+<div><label for="grad2">Segundo curso de graduação</label><select id="grad2"><option value="0">Não</option><option value="1">Sim</option></select></div>
+<div><label for="cert">Certificações profissionais</label><select id="cert"><option>0</option><option>1</option><option>2</option></select></div>
+<div><label for="trein">Conjuntos de treinamento de 120 h</label><select id="trein"><option>0</option><option>1</option><option>2</option><option>3</option></select></div>
+</div>
+<div class="hint">A graduação exigida no ingresso não gera AQ. Mestrado e doutorado são tratados como absorvendo especialização, segunda graduação e certificação; o treinamento sempre acumula.</div>
+</section>
+
+<section class="card" aria-labelledby="h-fc">
+<h2 id="h-fc">Função de confiança ou cargo em comissão</h2>
+<label for="fc">Função ou cargo</label>
+<select id="fc"></select>
+<div id="cjBox" class="hide" style="margin-top:14px"><label for="cjmode">Forma de remuneração do CJ</label>
+<select id="cjmode"><option value="opt">Cargo efetivo mais 65% do valor do CJ (opção)</option><option value="int">Valor integral do CJ, sem cargo efetivo</option></select></div>
+<div id="fcBox" class="hide"><label class="chk"><input type="checkbox" id="fcgaj" checked><span>Receber a GAJ junto com a FC (confirme no seu contracheque)</span></label></div>
+</section>
+
+<section class="card" aria-labelledby="h-prev">
+<h2 id="h-prev">Previdência e imposto de renda</h2>
+<label for="reg">Regime previdenciário</label>
+<select id="reg"><option value="novo">Ingresso após 14/10/2013 (contribuição limitada ao teto do RGPS)</option><option value="velho">Ingresso até 13/10/2013 (contribuição sobre toda a remuneração)</option></select>
+<div class="row" style="margin-top:14px">
+<div id="fpBox"><label for="fp">Contribuição ao Funpresp-Jud</label><select id="fp"><option value="0">Não participo</option><option value="6.5">6,5%</option><option value="7">7,0%</option><option value="7.5">7,5%</option><option value="8">8,0%</option><option value="8.5">8,5%</option></select><div class="hint">Incide só sobre o que passa do teto do RGPS.</div></div>
+<div><label for="dep">Dependentes para o imposto de renda</label><input type="number" id="dep" min="0" max="12" value="0" inputmode="numeric"></div>
+</div>
+<label class="chk"><input type="checkbox" id="fcbase"><span>Incluir a FC ou o CJ na base da contribuição previdenciária (opção do servidor)</span></label>
+</section>
+
+<section class="card" aria-labelledby="h-aux">
+<h2 id="h-aux">Auxílios e outros descontos</h2>
+<label class="chk"><input type="checkbox" id="alim" checked><span>Auxílio-alimentação (R$ 1.860,51 por mês)</span></label>
+<div class="row">
+<div><label for="pre">Dependentes com assistência pré-escolar (R$ 1.288,47 cada)</label><input type="number" id="pre" min="0" max="6" value="0" inputmode="numeric"></div>
+<div><label for="transp">Auxílio-transporte recebido (R$ por mês)</label><input type="text" id="transp" value="0" inputmode="decimal"></div>
+<div><label for="saude">Auxílio-saúde recebido (R$ por mês)</label><input type="text" id="saude" value="0" inputmode="decimal"></div>
+<div><label for="plano">Desconto do plano de saúde (R$ por mês)</label><input type="text" id="plano" value="0" inputmode="decimal"></div>
+</div>
+<div class="hint">Transporte, saúde e plano dependem do seu caso; informe os valores do seu contracheque.</div>
+</section>
+</div>
+
+<aside class="res" aria-live="polite">
+<div class="net"><div class="kick">Valor líquido estimado</div><div class="big" id="oNet">R$ 0,00</div>
+<div class="sm"><span>Bruto: <b id="oGross">R$ 0,00</b></span><span>Descontos: <b id="oDesc">R$ 0,00</b></span><span>Auxílios: <b id="oAux">R$ 0,00</b></span></div></div>
+<section class="card"><h2>Remuneração</h2>
+<table class="tbl" id="tRem"></table>
+<div class="bar" id="bar" role="img" aria-label="Composição do valor bruto"></div><div class="legend" id="legend"></div>
+<div class="warn hide" id="warn"></div></section>
+<section class="card"><h2>Auxílios</h2><table class="tbl" id="tAux"></table></section>
+<section class="card"><h2>Descontos</h2><table class="tbl" id="tDesc"></table></section>
+<section class="card"><h2>Mesmo padrão, outro cargo</h2><div class="cmp" id="cmp"></div><div class="hint">Líquido com as mesmas opções, trocando só o cargo.</div></section>
+<div class="btns"><button class="p" id="copy" type="button">Copiar resumo</button><button id="reset" type="button">Limpar campos</button><span class="hint" id="copied" role="status"></span></div>
+</aside>
+</div>
+
+<section class="card notes" style="margin-top:24px">
+<h2>Como o cálculo é feito</h2>
+<ul>
+<li><b>Remuneração:</b> vencimento básico mais GAJ de 140% (Lei 11.416/2006, arts. 11 a 13), com os vencimentos do Anexo I da <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15293.htm">Lei 15.293/2025</a>. O VR do AQ é de R$ 771,55 (6,5% do CJ-1). Os valores de FC e CJ vêm das tabelas usadas na análise e devem ser conferidos no contracheque.</li>
+<li><b>Previdência:</b> alíquotas progressivas de 7,5% a 22% por faixa (<a href="https://www.trf2.jus.br/system/files/2026-05/tabela-serv-2026_jan.pdf">tabela de 2026</a>, Portaria Interministerial MPS/MF 13/2026). No regime limitado ao teto, a base para no teto do RGPS de R$ 8.475,55; o Funpresp-Jud incide sobre o excedente.</li>
+<li><b>Imposto de renda:</b> tabela progressiva mensal, desconto simplificado de R$ 607,20 ou deduções legais (o maior), R$ 189,59 por dependente e o redutor da Lei 15.270/2025 até R$ 7.350 de rendimento tributável.</li>
+<li><b>Auxílios:</b> alimentação e pré-escolar com os valores da Portaria Conjunta CNJ 1/2026, tratados como indenizatórios e fora da base de PSS e IR, como o auxílio-alimentação do servidor civil federal (Decreto 3.887/2001).</li>
+<li><b>Fora do cálculo:</b> GAE e GAS, 13º salário, férias, pensão alimentícia, descontos de empréstimos e entidades, e meses incompletos. É uma estimativa e não substitui o contracheque.</li>
+</ul>
+</section>
+</div>
+
+<script>
+var TEC=[4073.63,4195.86,4321.73,4568.07,4705.12,4846.27,4991.65,5141.40,5434.45,5597.51,5765.43,5938.39,6116.55];
+var ANA=[6683.70,6884.20,7090.74,7494.93,7719.75,7951.36,8189.89,8435.59,8916.43,9183.91,9459.43,9743.22,10035.51];
+var CJ={1:11870.00,2:14659.71,3:16665.13,4:18812.93};
+var FC={1:1312.57,2:1526.19,3:1776.07,4:2498.33,5:2875.02,6:3956.81};
+var VR=771.55, TETO=8475.55, ALIM=1860.51, PRE=1288.47;
+var PSS=[[1621.00,0.075],[2902.84,0.09],[4354.27,0.12],[8475.55,0.14],[14514.30,0.145],[29028.57,0.165],[56605.73,0.19],[Infinity,0.22]];
+var IRT=[[2428.80,0,0],[2826.65,0.075,182.16],[3751.05,0.15,394.16],[4664.68,0.225,675.49],[Infinity,0.275,908.73]];
+/*CORE*/
+function pssCalc(base){var prev=0,tot=0,i,lim,rate;for(i=0;i<PSS.length;i++){lim=PSS[i][0];rate=PSS[i][1];if(base>prev){tot+=(Math.min(base,lim)-prev)*rate;prev=lim;}else break;}return tot;}
+function irCalc(renda,deducoes){var ded=Math.max(deducoes,607.20),base=Math.max(0,renda-ded),imp=0,i;for(i=0;i<IRT.length;i++){if(base<=IRT[i][0]){imp=base*IRT[i][1]-IRT[i][2];break;}}imp=Math.max(0,imp);var red=0;if(renda<=5000)red=Math.min(imp,312.89);else if(renda<=7350)red=Math.max(0,978.62-0.133145*renda);return Math.max(0,imp-red);}
+function calc(s){
+var tab=s.cargo==='ana'?ANA:TEC,vb=tab[s.padrao],gaj=vb*1.4,aq=0,com=0,warn='';
+var fcKind=s.fc==='0'?'':s.fc.charAt(0),fcN=s.fc==='0'?0:parseInt(s.fc.slice(2),10);
+var cjInt=fcKind==='C'&&s.cjmode==='int';
+if(fcKind==='F'){com=FC[fcN];if(!s.fcgaj)gaj=0;}
+if(fcKind==='C'){if(cjInt){com=CJ[fcN];vb=0;gaj=0;warn='Com o valor integral do CJ o servidor não recebe vencimento, GAJ nem AQ do cargo efetivo.';}else com=0.65*CJ[fcN];}
+var titles=s.pos>0?s.pos:Math.min(2,s.esp+s.grad2+0.5*s.cert);
+if(!cjInt)aq=(titles+0.2*s.trein)*VR;
+var bruto=vb+gaj+aq+com;
+var base=vb+gaj+aq+((s.fcbase||cjInt)?com:0),pss,fp=0;
+if(s.reg==='novo'){pss=pssCalc(Math.min(base,TETO));fp=Math.max(0,base-TETO)*s.fp/100;}else pss=pssCalc(base);
+var ded=pss+fp+s.dep*189.59,ir=irCalc(bruto,ded);
+var aux={alim:s.alim?ALIM:0,pre:s.pre*PRE,transp:s.transp,saude:s.saude},auxT=aux.alim+aux.pre+aux.transp+aux.saude;
+var desc=pss+fp+ir+s.plano,liq=bruto-desc+auxT;
+return {vb:vb,gaj:gaj,aq:aq,com:com,bruto:bruto,pss:pss,fp:fp,ir:ir,plano:s.plano,desc:desc,aux:aux,auxT:auxT,liq:liq,warn:warn,cjInt:cjInt,fcKind:fcKind,fcN:fcN};
+}
+/*ENDCORE*/
+var $=function(id){return document.getElementById(id);};
+function money(v){try{return 'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});}catch(e){return 'R$ '+v.toFixed(2).replace('.',',');}}
+function parseM(t){var x=String(t).replace(/[^0-9,.-]/g,'');if(x.indexOf(',')>-1)x=x.replace(/\./g,'').replace(',','.');var n=parseFloat(x);return isNaN(n)||n<0?0:n;}
+function cls(i){return (i<5?'A':i<10?'B':'C')+(i+1);}
+var KEY='trf3-calc-v1';
+function build(){var p=$('padrao'),i,h='';for(i=0;i<13;i++)h+='<option value="'+i+'">Classe '+cls(i).charAt(0)+', padrão '+(i+1)+' ('+cls(i)+')</option>';p.innerHTML=h;
+var f='<option value="0">Nenhuma</option><optgroup label="Funções de confiança (FC)">',n;for(n=1;n<=6;n++)f+='<option value="F-'+n+'">FC-0'+n+' ('+money(FC[n])+')</option>';f+='</optgroup><optgroup label="Cargos em comissão (CJ)">';for(n=1;n<=4;n++)f+='<option value="C-'+n+'">CJ-0'+n+' (integral '+money(CJ[n])+')</option>';f+='</optgroup>';$('fc').innerHTML=f;}
+function read(){return {cargo:document.querySelector('input[name=cargo]:checked').value,padrao:parseInt($('padrao').value,10),pos:parseFloat($('pos').value),esp:parseInt($('esp').value,10),grad2:parseInt($('grad2').value,10),cert:parseInt($('cert').value,10),trein:parseInt($('trein').value,10),fc:$('fc').value,cjmode:$('cjmode').value,fcgaj:$('fcgaj').checked,reg:$('reg').value,fp:parseFloat($('fp').value),dep:Math.max(0,parseInt($('dep').value,10)||0),fcbase:$('fcbase').checked,alim:$('alim').checked,pre:Math.max(0,parseInt($('pre').value,10)||0),transp:parseM($('transp').value),saude:parseM($('saude').value),plano:parseM($('plano').value)};}
+var IDS=['padrao','pos','esp','grad2','cert','trein','fc','cjmode','reg','fp','dep','transp','saude','plano','pre'];
+function save(){try{var o={cargo:read().cargo,fcgaj:$('fcgaj').checked,fcbase:$('fcbase').checked,alim:$('alim').checked};IDS.forEach(function(k){o[k]=$(k).value;});localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
+function load(){try{var o=JSON.parse(localStorage.getItem(KEY)||'null');if(!o)return;IDS.forEach(function(k){if(o[k]!==undefined)$(k).value=o[k];});$('fcgaj').checked=o.fcgaj!==false;$('fcbase').checked=!!o.fcbase;$('alim').checked=o.alim!==false;if(o.cargo==='ana')$('c-ana').checked=true;}catch(e){}}
+function row(a,b,c){return '<tr'+(c?' class="'+c+'"':'')+'><td>'+a+'</td><td>'+b+'</td></tr>';}
+function render(){
+var s=read(),r=calc(s),t=s.cargo==='ana'?'Analista':'Técnico';
+$('padHint').textContent='Vencimento básico: '+money((s.cargo==='ana'?ANA:TEC)[s.padrao])+' ('+t+', '+cls(s.padrao)+')';
+$('cjBox').classList.toggle('hide',r.fcKind!=='C');$('fcBox').classList.toggle('hide',r.fcKind!=='F');$('fpBox').classList.toggle('hide',s.reg!=='novo');
+$('oNet').textContent=money(r.liq);$('oGross').textContent=money(r.bruto);$('oDesc').textContent=money(r.desc);$('oAux').textContent=money(r.auxT);
+var h=row('Vencimento básico',money(r.vb))+row('GAJ (140%)',money(r.gaj));
+if(r.aq>0)h+=row('Adicional de qualificação',money(r.aq));
+if(r.com>0)h+=row(r.fcKind==='F'?'Função de confiança FC-0'+r.fcN:(r.cjInt?'CJ-0'+r.fcN+' (integral)':'CJ-0'+r.fcN+' (65%)'),money(r.com));
+h+=row('Valor bruto',money(r.bruto),'tot');$('tRem').innerHTML=h;
+var parts=[['Vencimento',r.vb,'#E8920C'],['GAJ',r.gaj,'#1E4FB8'],['AQ',r.aq,'#4CA39B'],['FC/CJ',r.com,'#8A5CC2']].filter(function(p){return p[1]>0;}),b='',lg='';
+parts.forEach(function(p){b+='<div style="width:'+(p[1]/r.bruto*100).toFixed(2)+'%;background:'+p[2]+'" title="'+p[0]+': '+money(p[1])+'"></div>';lg+='<span><i style="background:'+p[2]+'"></i>'+p[0]+' '+(p[1]/r.bruto*100).toFixed(0)+'%</span>';});
+$('bar').innerHTML=b;$('legend').innerHTML=lg;
+var w=$('warn');w.textContent=r.warn;w.classList.toggle('hide',!r.warn);
+var a='';if(r.aux.alim>0)a+=row('Auxílio-alimentação',money(r.aux.alim));if(r.aux.pre>0)a+=row('Assistência pré-escolar',money(r.aux.pre));if(r.aux.transp>0)a+=row('Auxílio-transporte',money(r.aux.transp));if(r.aux.saude>0)a+=row('Auxílio-saúde',money(r.aux.saude));
+$('tAux').innerHTML=a+row('Total de auxílios',money(r.auxT),'tot');
+var d=row('Contribuição previdenciária (PSS)',money(r.pss),'neg');if(r.fp>0)d+=row('Funpresp-Jud',money(r.fp),'neg');d+=row('Imposto de renda',money(r.ir),'neg');if(r.plano>0)d+=row('Plano de saúde',money(r.plano),'neg');
+$('tDesc').innerHTML=d+row('Total de descontos',money(r.desc),'tot');
+var o=Object.assign({},s),x,y;o.cargo='tec';x=calc(o);o.cargo='ana';y=calc(o);
+$('cmp').innerHTML='<div>Técnico<b>'+money(x.liq)+'</b></div><div>Analista<b>'+money(y.liq)+'</b></div>';
+window.__sum='Remuneração TRF3 ('+t+', '+cls(s.padrao)+')\nBruto: '+money(r.bruto)+'\nDescontos: '+money(r.desc)+' (PSS '+money(r.pss)+', IR '+money(r.ir)+')\nAuxílios: '+money(r.auxT)+'\nLíquido estimado: '+money(r.liq);
+save();
+}
+build();load();
+document.querySelectorAll('select,input').forEach(function(e){e.addEventListener('input',render);e.addEventListener('change',render);});
+$('reset').addEventListener('click',function(){try{localStorage.removeItem(KEY);}catch(e){}location.reload();});
+$('copy').addEventListener('click',function(){var m=$('copied');try{navigator.clipboard.writeText(window.__sum).then(function(){m.textContent='Resumo copiado.';},function(){m.textContent='Não foi possível copiar.';});}catch(e){m.textContent='Não foi possível copiar.';}});
+render();
+</script>
+</body>
+</html>
