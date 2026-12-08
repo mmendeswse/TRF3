@@ -17,7 +17,11 @@ Estimativa mensal de **Técnico** e **Analista Judiciário** do TRF3: bruto, des
 
 ![Tabela de progressão](imagens/02-progressao.png)
 
-Exemplo, Técnico no A1: bruto de R$ 9.776,71 e líquido estimado de R$ 9.140,99, com auxílio-alimentação.
+Exemplo, Técnico no A1: bruto de R$ 9.776,71 e líquido estimado de R$ 9.060,81, com auxílio-alimentação e Funpresp-Jud de 8,5% (R$ 9.140,99 sem o Funpresp).
+
+## Conferência com o edital
+
+Os valores do A1 conferem com o Edital TRF3 1/2026 (R$ 16.040,87 para Analista e R$ 9.776,73 para Técnico), com diferença de 1 a 2 centavos por arredondamento no edital. Pelo item 19.14 do edital, quem ingressa é inscrito automaticamente no Funpresp-Jud; por isso a calculadora já começa com 8,5%.
 
 ## Limites
 
