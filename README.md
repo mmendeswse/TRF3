@@ -163,6 +163,7 @@ A página se adapta à tela pequena: os campos ficam em uma coluna e o resultado
 
 ```
 index.html   a calculadora (HTML, CSS e JavaScript em um só arquivo)
+favicon.*    ícone da aba do navegador (svg, png e ico)
 imagens/     capturas de tela usadas neste README
 README.md    esta página
 ```
