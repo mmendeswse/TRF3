@@ -78,15 +78,34 @@ button.p{background:var(--acc);border-color:var(--acc);color:#fff}
 .ptbl tr.cls td{border-top:2px solid var(--mut)}
 .ptbl tr.cur td{background:var(--accsoft);font-weight:700}
 .ptbl tfoot td{font-weight:700;border-bottom:none;border-top:2px solid var(--ink)}
+.vbar{margin:0 0 22px;max-width:560px}
+body.res .full-only{display:none!important}
+.mem h3{font-size:14px;margin:18px 0 6px;text-transform:uppercase;letter-spacing:.06em;color:var(--acc)}
+.mem h3:first-child{margin-top:0}
+.mtbl{width:100%;border-collapse:collapse;font-size:14px}
+.mtbl td{padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.mtbl td:first-child{font-weight:600;width:24%;padding-left:0}
+.mtbl td.f{color:var(--mut)}
+.mtbl td.f code{font-family:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:6px;padding:1px 6px;white-space:nowrap}
+.mtbl td:last-child{text-align:right;font-weight:700;white-space:nowrap;padding-right:0}
+.mtbl tr.t td{border-top:2px solid var(--ink);font-weight:800}
+.mtbl small{display:block;font-size:12px;color:var(--mut);font-weight:400;margin-top:2px}
+@media (max-width:640px){.mtbl td:first-child{width:auto}.mtbl tr{display:grid;grid-template-columns:1fr auto;border-bottom:1px solid var(--line)}.mtbl td{border:none}.mtbl td.f{grid-column:1/-1;order:3;padding-top:0}}
 .hide{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="res">
 <div class="wrap">
 <div class="kick">Tribunal Regional Federal da 3ª Região</div>
 <h1>Calculadora de remuneração: Técnico e Analista Judiciário</h1>
 <p class="lead">Estimativa mensal com a tabela da Lei 15.293/2025, em vigor desde 1º/7/2026. Informe cargo, padrão, adicionais e situação pessoal para ver o bruto, os descontos e o líquido.</p>
+
+<div class="vbar"><div class="lab" id="lab-ver">Modo de exibição</div>
+<div class="seg vseg" role="radiogroup" aria-labelledby="lab-ver">
+<input type="radio" name="ver" id="v-res" value="res" checked><label for="v-res">Versão resumida</label>
+<input type="radio" name="ver" id="v-full" value="full"><label for="v-full">Versão completa explicada</label>
+</div></div>
 
 <div class="grid">
 <div>
@@ -104,13 +123,12 @@ button.p{background:var(--acc);border-color:var(--acc);color:#fff}
 <section class="card" aria-labelledby="h-aq">
 <h2 id="h-aq">Formação e adicional de qualificação (AQ)</h2>
 <div class="row">
-<div><label for="pos">Maior título de pós-graduação stricto sensu</label><select id="pos"><option value="0">Nenhum</option><option value="3.5">Mestrado (3,5 VR)</option><option value="5">Doutorado (5 VR)</option></select></div>
-<div><label for="esp">Especializações (pós lato sensu, 360 h ou mais)</label><select id="esp"><option>0</option><option>1</option><option>2</option></select></div>
+<div><label for="pos">Pós-graduação (maior título)</label><select id="pos"><option value="0">Nenhuma</option><optgroup label="Lato sensu (360 h ou mais)"><option value="e1">Especialização (1 VR)</option><option value="e2">Duas especializações (2 VR)</option></optgroup><optgroup label="Stricto sensu"><option value="3.5">Mestrado (3,5 VR)</option><option value="5">Doutorado (5 VR)</option></optgroup></select></div>
 <div><label for="grad2">Segundo curso de graduação</label><select id="grad2"><option value="0">Não</option><option value="1">Sim</option></select></div>
 <div><label for="cert">Certificações profissionais</label><select id="cert"><option>0</option><option>1</option><option>2</option></select></div>
 <div><label for="trein">Conjuntos de treinamento de 120 h</label><select id="trein"><option>0</option><option>1</option><option>2</option><option>3</option></select></div>
 </div>
-<div class="hint">A graduação exigida no ingresso não gera AQ. Mestrado e doutorado são tratados como absorvendo especialização, segunda graduação e certificação; o treinamento sempre acumula.</div>
+<div class="hint">A graduação exigida no ingresso não gera AQ. Especialização, segunda graduação e certificações somam até 2 VR. Mestrado e doutorado absorvem esses títulos; o treinamento sempre acumula.</div>
 </section>
 
 <section class="card" aria-labelledby="h-fc">
@@ -160,6 +178,12 @@ button.p{background:var(--acc);border-color:var(--acc);color:#fff}
 </aside>
 </div>
 
+<section class="card full-only" style="margin-top:24px" aria-labelledby="h-mem">
+<h2 id="h-mem">Memória de cálculo: de onde vem cada valor</h2>
+<div class="hint" style="margin:-6px 0 12px">Passo a passo com as opções preenchidas acima. Cada linha mostra a regra, a conta feita e a fonte.</div>
+<div id="mem"></div>
+</section>
+
 <section class="card" style="margin-top:24px" aria-labelledby="h-prog">
 <div class="prog-top"><div><h2 id="h-prog">Tabela de progressão: Técnico e Analista</h2><div class="hint">Evolução de um padrão para o seguinte (A1 a C13). A linha destacada é o padrão escolhido acima.</div></div>
 <div><label for="pmode">Valor exibido</label><select id="pmode"><option value="base">Vencimento + GAJ (sem adicionais)</option><option value="vb">Só vencimento básico</option><option value="liq">Líquido estimado com as suas opções</option></select></div></div>
@@ -167,7 +191,7 @@ button.p{background:var(--acc);border-color:var(--acc);color:#fff}
 <div class="hint" id="progHint"></div>
 </section>
 
-<section class="card notes" style="margin-top:24px">
+<section class="card notes full-only" style="margin-top:24px">
 <h2>Como o cálculo é feito</h2>
 <ul>
 <li><b>Remuneração:</b> vencimento básico mais GAJ de 140% (Lei 11.416/2006, arts. 11 a 13), com os vencimentos do Anexo I da <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15293.htm">Lei 15.293/2025</a>. O VR do AQ é de R$ 771,55 (6,5% do CJ-1). Os valores de FC e CJ vêm das tabelas usadas na análise e devem ser conferidos no contracheque.</li>
@@ -214,8 +238,9 @@ function cls(i){return (i<5?'A':i<10?'B':'C')+(i+1);}
 var KEY='trf3-calc-v1';
 function build(){var p=$('padrao'),i,h='';for(i=0;i<13;i++)h+='<option value="'+i+'">Classe '+cls(i).charAt(0)+', padrão '+(i+1)+' ('+cls(i)+')</option>';p.innerHTML=h;
 var f='<option value="0">Nenhuma</option><optgroup label="Funções de confiança (FC)">',n;for(n=1;n<=6;n++)f+='<option value="F-'+n+'">FC-0'+n+' ('+money(FC[n])+')</option>';f+='</optgroup><optgroup label="Cargos em comissão (CJ)">';for(n=1;n<=4;n++)f+='<option value="C-'+n+'">CJ-0'+n+' (integral '+money(CJ[n])+')</option>';f+='</optgroup>';$('fc').innerHTML=f;}
-function read(){return {cargo:document.querySelector('input[name=cargo]:checked').value,padrao:parseInt($('padrao').value,10),pos:parseFloat($('pos').value),esp:parseInt($('esp').value,10),grad2:parseInt($('grad2').value,10),cert:parseInt($('cert').value,10),trein:parseInt($('trein').value,10),fc:$('fc').value,cjmode:$('cjmode').value,fcgaj:$('fcgaj').checked,reg:$('reg').value,fp:parseFloat($('fp').value),dep:Math.max(0,parseInt($('dep').value,10)||0),fcbase:$('fcbase').checked,alim:$('alim').checked,pre:Math.max(0,parseInt($('pre').value,10)||0),transp:parseM($('transp').value),saude:parseM($('saude').value),plano:parseM($('plano').value)};}
-var IDS=['pmode','padrao','pos','esp','grad2','cert','trein','fc','cjmode','reg','fp','dep','transp','saude','plano','pre'];
+function posVal(){var v=$('pos').value;if(v==='e1')return {pos:0,esp:1};if(v==='e2')return {pos:0,esp:2};return {pos:parseFloat(v)||0,esp:0};}
+function read(){return {cargo:document.querySelector('input[name=cargo]:checked').value,padrao:parseInt($('padrao').value,10),pos:posVal().pos,esp:posVal().esp,grad2:parseInt($('grad2').value,10),cert:parseInt($('cert').value,10),trein:parseInt($('trein').value,10),fc:$('fc').value,cjmode:$('cjmode').value,fcgaj:$('fcgaj').checked,reg:$('reg').value,fp:parseFloat($('fp').value),dep:Math.max(0,parseInt($('dep').value,10)||0),fcbase:$('fcbase').checked,alim:$('alim').checked,pre:Math.max(0,parseInt($('pre').value,10)||0),transp:parseM($('transp').value),saude:parseM($('saude').value),plano:parseM($('plano').value)};}
+var IDS=['pmode','padrao','pos','grad2','cert','trein','fc','cjmode','reg','fp','dep','transp','saude','plano','pre'];
 function save(){try{var o={cargo:read().cargo,fcgaj:$('fcgaj').checked,fcbase:$('fcbase').checked,alim:$('alim').checked};IDS.forEach(function(k){o[k]=$(k).value;});localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
 function load(){try{var o=JSON.parse(localStorage.getItem(KEY)||'null');if(!o)return;IDS.forEach(function(k){if(o[k]!==undefined)$(k).value=o[k];});$('fcgaj').checked=o.fcgaj!==false;$('fcbase').checked=!!o.fcbase;$('alim').checked=o.alim!==false;if(o.cargo==='ana')$('c-ana').checked=true;}catch(e){}}
 function row(a,b,c){return '<tr'+(c?' class="'+c+'"':'')+'><td>'+a+'</td><td>'+b+'</td></tr>';}
@@ -239,6 +264,65 @@ h+='<td class="sep"></td></tr></tfoot>';
 $('tProg').innerHTML=h;
 $('progHint').textContent=m==='liq'?'Líquido calculado com o AQ, a FC/CJ, a previdência, os dependentes e os auxílios preenchidos acima, mudando só o cargo e o padrão.':m==='vb'?'Vencimento básico do Anexo I da Lei 15.293/2025. As linhas com borda mais forte marcam a mudança de classe (A5 → B6 e B10 → C11).':'Vencimento básico mais GAJ de 140%, sem AQ, FC/CJ nem auxílios. As linhas com borda mais forte marcam a mudança de classe (A5 → B6 e B10 → C11).';
 }
+function nv(v){return v.toLocaleString('pt-BR',{maximumFractionDigits:2});}
+function n2(v){return v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function pc(v){return (v*100).toLocaleString('pt-BR',{maximumFractionDigits:2})+'%';}
+function mrow(a,f,v,c){return '<tr'+(c?' class="'+c+'"':'')+'><td>'+a+'</td><td class="f">'+f+'</td><td>'+v+'</td></tr>';}
+function pssSteps(base){var prev=0,out=[],i;for(i=0;i<PSS.length&&base>prev;i++){var lim=PSS[i][0],q=Math.min(base,lim)-prev;out.push(['Faixa '+(i+1)+' ('+pc(PSS[i][1])+')','<code>'+n2(q)+' × '+pc(PSS[i][1])+'</code> <small>de '+money(prev)+' até '+(lim===Infinity?'acima':money(lim))+'</small>',money(q*PSS[i][1])]);prev=lim;}return out;}
+function renderMem(s,r){
+var t=s.cargo==='ana'?'Analista':'Técnico',tab=s.cargo==='ana'?ANA:TEC,h='',m='';
+var LEI='<small>Anexo I da Lei 15.293/2025, tabela em vigor desde 1º/7/2026</small>';
+// 1 remuneração
+m='<h3>1. Remuneração</h3><table class="mtbl">';
+if(r.cjInt){m+=mrow('Vencimento básico','Não recebe: quem opta pelo CJ integral deixa a remuneração do cargo efetivo.','R$ 0,00')+mrow('GAJ','Não recebe, pelo mesmo motivo.','R$ 0,00');}
+else{m+=mrow('Vencimento básico','Valor da tabela para '+t+', padrão '+cls(s.padrao)+'.'+LEI,money(r.vb));
+m+=r.gaj>0?mrow('GAJ','Gratificação Judiciária de 140% do vencimento: <code>'+n2(r.vb)+' × 1,40</code><small>Lei 11.416/2006, art. 13</small>',money(r.gaj)):mrow('GAJ','Não somada: a opção de receber a GAJ com a FC está desmarcada.','R$ 0,00');}
+var tit=s.pos>0?s.pos:Math.min(2,s.esp+s.grad2+0.5*s.cert),desc;
+if(s.pos>0)desc=(s.pos===5?'Doutorado':'Mestrado')+' = '+nv(s.pos)+' VR (absorve especialização, 2ª graduação e certificações)';
+else{var pr=[];if(s.esp)pr.push(s.esp+' especialização'+(s.esp>1?'ões':'')+' × 1 VR');if(s.grad2)pr.push('2ª graduação × 1 VR');if(s.cert)pr.push(s.cert+' certificaç'+(s.cert>1?'ões':'ão')+' × 0,5 VR');desc=pr.length?pr.join(' + ')+(s.esp+s.grad2+0.5*s.cert>2?', limitado a 2 VR':''):'Nenhum título';}
+if(r.cjInt)m+=mrow('Adicional de qualificação','Não recebe com o CJ integral.','R$ 0,00');
+else m+=mrow('Adicional de qualificação','Títulos: '+desc+'. Treinamento: '+s.trein+' × 0,2 VR.<br><code>('+n2(tit).replace(',00','')+' + '+n2(0.2*s.trein).replace(',00','')+') × '+n2(VR)+'</code><small>VR = 6,5% do CJ-1 ('+money(CJ[1])+'), Lei 11.416/2006, arts. 14 e 15</small>',money(r.aq));
+if(r.fcKind==='F')m+=mrow('Função de confiança','FC-0'+r.fcN+', valor fixo da tabela de funções.<small>Confira no contracheque</small>',money(r.com));
+if(r.fcKind==='C')m+=mrow('Cargo em comissão',r.cjInt?'CJ-0'+r.fcN+' integral.':'65% do CJ-0'+r.fcN+': <code>'+n2(CJ[r.fcN])+' × 0,65</code>',money(r.com));
+m+=mrow('Valor bruto','Soma das parcelas acima.',money(r.bruto),'t')+'</table>';
+// 2 previdência
+var base=r.vb+r.gaj+r.aq+((s.fcbase||r.cjInt)?r.com:0),bp=s.reg==='novo'?Math.min(base,TETO):base;
+m+='<h3>2. Previdência (PSS)</h3><table class="mtbl">';
+m+=mrow('Base de contribuição','Vencimento + GAJ + AQ'+((s.fcbase||r.cjInt)&&r.com?' + FC/CJ':'')+(s.reg==='novo'?', limitada ao teto do RGPS ('+money(TETO)+') porque o ingresso foi após 14/10/2013':'. Sem teto: ingresso até 13/10/2013')+'.',money(bp));
+pssSteps(bp).forEach(function(x){m+=mrow(x[0],x[1],x[2]);});
+m+=mrow('PSS','Soma das faixas (alíquota efetiva '+pc(bp?r.pss/bp:0)+').<small>Portaria Interministerial MPS/MF 13/2026</small>',money(r.pss),'t');
+if(s.reg==='novo')m+=mrow('Funpresp-Jud',s.fp>0?'<code>('+n2(base)+' − '+n2(TETO)+') × '+pc(s.fp/100)+'</code> sobre o que passa do teto':'Não participa.',money(r.fp));
+m+='</table>';
+// 3 IR
+var legais=r.pss+r.fp+s.dep*189.59,ded=Math.max(legais,607.20),bIR=Math.max(0,r.bruto-ded),fx,i;
+for(i=0;i<IRT.length;i++)if(bIR<=IRT[i][0]){fx=IRT[i];break;}
+var imp=Math.max(0,bIR*fx[1]-fx[2]),red=r.bruto<=5000?Math.min(imp,312.89):r.bruto<=7350?Math.max(0,978.62-0.133145*r.bruto):0;
+m+='<h3>3. Imposto de renda</h3><table class="mtbl">';
+m+=mrow('Rendimento tributável','Valor bruto (auxílios são indenizatórios e ficam fora).',money(r.bruto));
+m+=mrow('Deduções legais','PSS + Funpresp + '+s.dep+' dependente(s) × R$ 189,59: <code>'+n2(r.pss)+' + '+n2(r.fp)+' + '+n2(s.dep*189.59)+'</code>',money(legais));
+m+=mrow('Dedução usada',legais>=607.20?'Deduções legais, maiores que o desconto simplificado de R$ 607,20.':'Desconto simplificado de R$ 607,20, maior que as deduções legais.',money(ded));
+m+=mrow('Base de cálculo','<code>'+n2(r.bruto)+' − '+n2(ded)+'</code>',money(bIR));
+m+=mrow('Imposto pela tabela',fx[1]?'Faixa de '+pc(fx[1])+' com parcela a deduzir de '+money(fx[2])+': <code>'+n2(bIR)+' × '+pc(fx[1])+' − '+n2(fx[2])+'</code>':'Base na faixa isenta.',money(imp));
+m+=mrow('Redutor (Lei 15.270/2025)',r.bruto<=5000?'Rendimento até R$ 5.000: redutor de até R$ 312,89.':r.bruto<=7350?'<code>978,62 − 0,133145 × '+n2(r.bruto)+'</code>':'Rendimento acima de R$ 7.350: sem redutor.',red?'− '+money(red):'R$ 0,00');
+m+=mrow('Imposto de renda','Imposto pela tabela menos o redutor (alíquota efetiva '+pc(r.bruto?r.ir/r.bruto:0)+' do bruto).',money(r.ir),'t')+'</table>';
+// 4 auxílios e líquido
+m+='<h3>4. Auxílios e valor líquido</h3><table class="mtbl">';
+m+=mrow('Auxílio-alimentação',s.alim?'Valor fixo da Portaria Conjunta CNJ 1/2026.':'Não marcado.',money(r.aux.alim));
+m+=mrow('Assistência pré-escolar','<code>'+s.pre+' × '+n2(PRE)+'</code><small>Portaria Conjunta CNJ 1/2026</small>',money(r.aux.pre));
+m+=mrow('Transporte e saúde','Valores informados por você.',money(r.aux.transp+r.aux.saude));
+m+=mrow('Total de descontos','PSS + Funpresp + IR + plano de saúde: <code>'+n2(r.pss)+' + '+n2(r.fp)+' + '+n2(r.ir)+' + '+n2(r.plano)+'</code>',money(r.desc));
+m+=mrow('Valor líquido','Bruto − descontos + auxílios: <code>'+n2(r.bruto)+' − '+n2(r.desc)+' + '+n2(r.auxT)+'</code>',money(r.liq),'t')+'</table>';
+// 5 progressão
+var nx=s.padrao<12?s.padrao+1:null;
+m+='<h3>5. Tabela de progressão</h3><table class="mtbl">';
+m+=mrow('Valor','Vencimento + GAJ = vencimento × 2,40 (100% + 140%). No modo "líquido", o mesmo cálculo das etapas 1 a 4 refeito para cada padrão.',money(tab[s.padrao]*2.4));
+m+=mrow('Δ padrão anterior','Valor do padrão − valor do padrão anterior; o % é essa diferença dividida pelo valor anterior.'+(nx!==null?' Ex.: <code>('+n2(tab[nx]*2.4)+' ÷ '+n2(tab[s.padrao]*2.4)+') − 1</code> de '+cls(s.padrao)+' para '+cls(nx)+'.':''),nx!==null?'+'+pc(tab[nx]/tab[s.padrao]-1):'—');
+m+=mrow('Δ desde A1','Valor do padrão ÷ valor do A1 − 1.',s.padrao?'+'+pc(tab[s.padrao]/tab[0]-1):'—');
+m+=mrow('An. ÷ Téc.','Valor do Analista ÷ valor do Técnico no mesmo padrão.',(ANA[s.padrao]/TEC[s.padrao]).toFixed(2).replace('.',',')+'×');
+m+='</table>';
+$('mem').innerHTML='<div class="mem">'+m+'</div>';
+}
+function applyVer(){var f=$('v-full').checked;document.body.classList.toggle('res',!f);try{localStorage.setItem(KEY+'-ver',f?'full':'res');}catch(e){}}
 function render(){
 var s=read(),r=calc(s),t=s.cargo==='ana'?'Analista':'Técnico';
 $('padHint').textContent='Vencimento básico: '+money((s.cargo==='ana'?ANA:TEC)[s.padrao])+' ('+t+', '+cls(s.padrao)+')';
@@ -259,10 +343,11 @@ $('tDesc').innerHTML=d+row('Total de descontos',money(r.desc),'tot');
 var o=Object.assign({},s),x,y;o.cargo='tec';x=calc(o);o.cargo='ana';y=calc(o);
 $('cmp').innerHTML='<div>Técnico<b>'+money(x.liq)+'</b></div><div>Analista<b>'+money(y.liq)+'</b></div>';
 window.__sum='Remuneração TRF3 ('+t+', '+cls(s.padrao)+')\nBruto: '+money(r.bruto)+'\nDescontos: '+money(r.desc)+' (PSS '+money(r.pss)+', IR '+money(r.ir)+')\nAuxílios: '+money(r.auxT)+'\nLíquido estimado: '+money(r.liq);
-renderProg(s);
+renderProg(s);renderMem(s,r);
 save();
 }
-build();load();
+build();load();try{if(localStorage.getItem(KEY+'-ver')==='full')$('v-full').checked=true;}catch(e){}applyVer();
+document.querySelectorAll('input[name=ver]').forEach(function(e){e.addEventListener('change',applyVer);});
 document.querySelectorAll('select,input').forEach(function(e){e.addEventListener('input',render);e.addEventListener('change',render);});
 $('reset').addEventListener('click',function(){try{localStorage.removeItem(KEY);}catch(e){}location.reload();});
 $('copy').addEventListener('click',function(){var m=$('copied');try{navigator.clipboard.writeText(window.__sum).then(function(){m.textContent='Resumo copiado.';},function(){m.textContent='Não foi possível copiar.';});}catch(e){m.textContent='Não foi possível copiar.';}});
