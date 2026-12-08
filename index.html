@@ -145,7 +145,7 @@ body.res .full-only{display:none!important}
 <label for="reg">Regime previdenciário</label>
 <select id="reg"><option value="novo">Ingresso após 14/10/2013 (contribuição limitada ao teto do RGPS)</option><option value="velho">Ingresso até 13/10/2013 (contribuição sobre toda a remuneração)</option></select>
 <div class="row" style="margin-top:14px">
-<div id="fpBox"><label for="fp">Contribuição ao Funpresp-Jud</label><select id="fp"><option value="0">Não participo</option><option value="6.5">6,5%</option><option value="7">7,0%</option><option value="7.5">7,5%</option><option value="8">8,0%</option><option value="8.5">8,5%</option></select><div class="hint">Incide só sobre o que passa do teto do RGPS.</div></div>
+<div id="fpBox"><label for="fp">Contribuição ao Funpresp-Jud</label><select id="fp"><option value="0">Não participo</option><option value="6.5">6,5%</option><option value="7">7,0%</option><option value="7.5">7,5%</option><option value="8">8,0%</option><option value="8.5" selected>8,5% (inscrição automática)</option></select><div class="hint">Incide só sobre o que passa do teto do RGPS. Quem ingressa desde 05/11/2015 é inscrito automaticamente e pode pedir o cancelamento (edital TRF3 1/2026, item 19.14).</div></div>
 <div><label for="dep">Dependentes para o imposto de renda</label><input type="number" id="dep" min="0" max="12" value="0" inputmode="numeric"></div>
 </div>
 <label class="chk"><input type="checkbox" id="fcbase"><span>Incluir a FC ou o CJ na base da contribuição previdenciária (opção do servidor)</span></label>
@@ -198,6 +198,7 @@ body.res .full-only{display:none!important}
 <li><b>Previdência:</b> alíquotas progressivas de 7,5% a 22% por faixa (<a href="https://www.trf2.jus.br/system/files/2026-05/tabela-serv-2026_jan.pdf">tabela de 2026</a>, Portaria Interministerial MPS/MF 13/2026). No regime limitado ao teto, a base para no teto do RGPS de R$ 8.475,55; o Funpresp-Jud incide sobre o excedente.</li>
 <li><b>Imposto de renda:</b> tabela progressiva mensal, desconto simplificado de R$ 607,20 ou deduções legais (o maior), R$ 189,59 por dependente e o redutor da Lei 15.270/2025 até R$ 7.350 de rendimento tributável.</li>
 <li><b>Auxílios:</b> alimentação e pré-escolar com os valores da Portaria Conjunta CNJ 1/2026, tratados como indenizatórios e fora da base de PSS e IR, como o auxílio-alimentação do servidor civil federal (Decreto 3.887/2001).</li>
+<li><b>Conferência com o edital:</b> o Edital TRF3 1/2026 (23/10/2026) informa remuneração inicial no A1 (vencimento + GAJ) de R$ 16.040,87 para Analista e R$ 9.776,73 para Técnico. A calculadora dá R$ 16.040,88 e R$ 9.776,71: a diferença de centavos vem de arredondamento no edital, já que nenhum vencimento em centavos reproduz exatamente aqueles totais. O edital informa R$ 20.013,11 para Oficial de Justiça Avaliador Federal, com GAE de R$ 3.972,24; a GAE não entra nesta calculadora.</li>
 <li><b>Fora do cálculo:</b> GAE e GAS, 13º salário, férias, pensão alimentícia, descontos de empréstimos e entidades, e meses incompletos. É uma estimativa e não substitui o contracheque.</li>
 </ul>
 </section>
